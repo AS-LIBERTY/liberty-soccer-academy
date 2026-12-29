@@ -1,190 +1,808 @@
-
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#c81723" />
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <title>أكاديمية الحرية لكرة القدم</title>
-    <meta
-      name="description"
-      content="أكاديمية الحرية لكرة القدم — نكتشف المواهب ونبني الأبطال."
-    />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header class="topbar">
-      <a class="brand" href="#home" aria-label="العودة للرئيسية">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="./assets/liberty-logo-source.jpg" alt="" />
-        </span>
-        <span class="brand-name">
-          <strong>أكاديمية الحرية</strong>
-          <small>لكرة القدم</small>
-        </span>
-      </a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c8102e">
+    <link rel="icon" href="./favicon.svg">
+    <title>أكاديمية الحرية 1 لكرة القدم | Liberty 1 Football Academy</title>
+    <meta name="description" content="أكاديمية الحرية 1 لكرة القدم - شرق القاهرة، مصر. من هنا بدأت فكرتنا منذ 1980. تدريب للأعمار من 9 إلى 17 سنة.">
+    <style>
+        :root {
+            --primary-red: #c8102e;
+            --dark-red: #990b22;
+            --black: #111111;
+            --dark-gray: #1f1f1f;
+            --bg-light: #f4f4f4;
+            --white: #ffffff;
+            --whatsapp-green: #25D366;
+            --facebook-blue: #1877F2;
+        }
 
-      <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
-        <a class="active" href="#home">الرئيسية</a>
-        <a href="#about">عن الأكاديمية</a>
-        <a href="#programs">البرامج</a>
-        <a href="#gallery">معرض الصور</a>
-        <a href="#news">الأخبار</a>
-        <a href="#contact">تواصل معنا</a>
-      </nav>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-      <a class="join-button" href="#register">انضم إلينا</a>
-      <button class="menu-button" type="button" aria-label="فتح القائمة" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+        body {
+            background-color: var(--bg-light);
+            color: var(--black);
+            line-height: 1.7;
+        }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, var(--black) 0%, #2a080d 55%, var(--primary-red) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 2.8rem 1rem 2.2rem;
+            border-bottom: 4px solid var(--primary-red);
+        }
+
+        .logo-header {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 6px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .badge-1980 {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: var(--white);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.3rem;
+            font-weight: 800;
+        }
+
+        header .en-title {
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            color: #ddd;
+            margin-bottom: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        header .location-tag {
+            font-size: 1.05rem;
+            color: #ffccd3;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* مشغل أغنية الفريق */
+        .anthem-box {
+            max-width: 420px;
+            margin: 15px auto 0;
+            background: rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .anthem-btn {
+            background-color: var(--primary-red);
+            color: var(--white);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .anthem-btn:hover {
+            background-color: var(--dark-red);
+        }
+
+        /* شريط التنقل */
+        nav {
+            background-color: var(--black);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.92rem;
+            padding: 6px 12px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: var(--primary-red);
+        }
+
+        nav a.nav-bylaws-btn {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+
+        nav a.nav-bylaws-btn:hover {
+            background-color: var(--dark-red);
+        }
+
+        /* الحاوية */
+        .container {
+            max-width: 940px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        section {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            border-right: 5px solid var(--primary-red);
+        }
+
+        section h2 {
+            color: var(--primary-red);
+            margin-bottom: 15px;
+            font-size: 1.55rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 8px;
+        }
+
+        /* النبذة التاريخية */
+        .story-text p {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            color: #222;
+        }
+
+        .story-highlight {
+            background-color: #fff5f6;
+            border-right: 4px solid var(--black);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 6px;
+            font-weight: bold;
+            color: var(--dark-red);
+        }
+
+        .hashtags {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .hashtags span {
+            background-color: #eee;
+            color: #333;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* قسم اللائحة الداخلية والزرار المخصص */
+        .bylaws-banner {
+            background: linear-gradient(135deg, var(--black), var(--dark-gray));
+            color: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: center;
+            border-right: 5px solid var(--primary-red);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .bylaws-banner h2 {
+            color: var(--white);
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        .bylaws-banner p {
+            color: #ddd;
+            margin-bottom: 18px;
+            font-size: 1.02rem;
+        }
+
+        .btn-bylaws-page {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: var(--white);
+            text-decoration: none;
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(200, 16, 46, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-bylaws-page:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-2px);
+        }
+
+        /* المراحل العمرية بالصور */
+        .stages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .stage-card {
+            background: #fafafa;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            overflow: hidden;
+            border-bottom: 4px solid var(--primary-red);
+            transition: 0.3s;
+        }
+
+        .stage-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background-color: #222;
+            display: block;
+        }
+
+        .stage-card-body {
+            padding: 15px;
+        }
+
+        .stage-card-body h3 {
+            color: var(--primary-red);
+            margin-bottom: 6px;
+            font-size: 1.15rem;
+        }
+
+        .stage-card-body p {
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        /* جدول المواعيد */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        th {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* استمارة التسجيل */
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--black);
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        .declaration-box {
+            background-color: #f8f8f8;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        .declaration-box label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .declaration-box input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 3px;
+            accent-color: var(--primary-red);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary-red);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--dark-red);
+        }
+
+        .social-links-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .btn-whatsapp-group {
+            display: block;
+            text-align: center;
+            background-color: var(--whatsapp-green);
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp-group:hover {
+            background-color: #1ebe5d;
+        }
+
+        .btn-facebook-page {
+            display: block;
+            text-align: center;
+            background-color: var(--facebook-blue);
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn-facebook-page:hover {
+            background-color: #145dbf;
+        }
+
+        /* زر جروب الواتساب العائم */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: var(--whatsapp-green);
+            color: var(--white);
+            padding: 12px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            background-color: var(--black);
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-top: 30px;
+            border-top: 4px solid var(--primary-red);
+        }
+
+        .footer-links {
+            margin: 12px 0;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #ffccd3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="./favicon.svg" alt="شعار أكاديمية الحرية 1" class="logo-header" onerror="this.style.display='none'">
+        <div class="badge-1980">من هنا بدأت فكرتنا .. منذ 1980</div>
+        <h1>أكاديمية الحرية 1 لكرة القدم</h1>
+        <div class="en-title">LIBERTY 1 FOOTBALL ACADEMY</div>
+        <div class="location-tag">📍 شرق القاهرة - مصر | للأعمار من 9 إلى 17 سنة</div>
+
+        <!-- مشغل أغنية الفريق (ارفع ملف الأغنية باسم anthem.mp3 في المستودع) -->
+        <div class="anthem-box">
+            <audio id="teamAnthem" loop>
+                <source src="./anthem.mp3" type="audio/mpeg">
+            </audio>
+            <button type="button" class="anthem-btn" id="anthemToggleBtn" onclick="toggleAnthem()">
+                تشغيل أغنية الحرية 1 🎵
+            </button>
+        </div>
     </header>
 
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-photo" role="img" aria-label="لاعب كرة قدم في الملعب"></div>
-        <div class="hero-shade"></div>
-        <div class="hero-content">
-          <p class="eyebrow"><span></span> المستقبل يبدأ من هنا</p>
-          <h1>نصنع الأبطال<br /><em>بروح الحرية</em></h1>
-          <p class="hero-copy">
-            تدريب احترافي، بيئة محفزة، ومنهج متكامل لتطوير موهبتك داخل الملعب وخارجه.
-          </p>
-          <div class="hero-actions">
-            <a class="primary-button" href="#register">سجّل الآن <span>←</span></a>
-            <a class="text-button" href="#about"><b>▶</b> تعرف علينا</a>
-          </div>
-        </div>
+    <nav>
+        <a href="#about">نبذة عن الحرية</a>
+        <a href="./bylaws.html" class="nav-bylaws-btn">اللائحة الداخلية 📜</a>
+        <a href="#stages">المراحل العمرية</a>
+        <a href="#schedule">مواعيد التمرين</a>
+        <a href="#register">استمارة التسجيل</a>
+    </nav>
 
-        <div class="match-card">
-          <div class="match-card-head">
-            <span>اللاعب الأبرز</span>
-            <span class="live-dot"><i></i> مواهب الأكاديمية</span>
-          </div>
-          <div class="match-teams">
-            <div class="team team-red">
-              <div class="mini-crest"><img src="./assets/liberty-logo-source.jpg" alt="" /></div>
-              <strong>الحرية</strong>
+    <div class="container">
+
+        <!-- 1. نبذة عن الحرية -->
+        <section id="about">
+            <h2>نبذة عن أكاديمية الحرية 1</h2>
+            <div class="story-text">
+                <p><strong>1980 .. بدأت فكرتنا</strong></p>
+                <p>أيامها كانت ساحات ترابية، ومافيش لبس موحد، ومكنش في أكاديميات.</p>
+                <p>كنا في الشارع بنتفرج على لعيبة موهوبة، أحسن من لعيبة الأندية بكتير، بس محدش كان شايفهم. مكنش ناقصهم موهبة، كان ناقصهم فرصة. وفي غياب عدالة الاختيار، قرروا يلعبوا للمتعة، وجواهم أمل إن في يوم ممكن حلمهم يتحقق.</p>
+                <p><strong>ومن هنا جت فكرة تأسيس فريق الحرية.</strong></p>
+                <p>قررنا نجمع الشباب دي كلها في فريق واحد، وندربهم على أسس، وننظمهم، ونحتك بيهم مع فرق شعبية أخرى في أماكن تانية.</p>
+                <p>ومع بداية التسعينات، الحرية خدت منحنى تاني، وبدأنا نشترك في المسابقات والدورات المجمعة، ونحتك بمراكز الشباب وأندية الوسط، وكنا الوسيط لعديد من الشباب، وسهلنا انتقالهم للأندية بعد عدد من المعايشات.</p>
+                <p>وفي الألفينات، كان المنحنى الثالث لفريق الحرية، ومنها انتقلنا من الملاعب الترابية للملاعب العشبية، واتسعت قدراتنا على استقطاب اللاعبين من الحي إلى <strong>شرق القاهرة</strong>، وأصبحنا ننافس الأندية من الصف الأول، وأصبح لنا جمهور يؤمن بنا.</p>
+                
+                <div class="story-highlight">
+                    حلمنا الآن في 2027 أن نوسع قاعدة المشاركة، لينتهي بنا المطاف بالمشاركة في المسابقات المحلية بنادي يمثلنا جميعاً.<br>
+                    46 سنة في الشارع.. 46 سنة بنحلم وبنحقق أحلامنا.<br>
+                    لو لسه حلمك مستني فرصة، كلمنا واحنا معاك.
+                </div>
             </div>
-            <div class="score">
-              <strong>تطور</strong>
-              <span>كل يوم</span>
+
+            <div class="hashtags">
+                <span>#الحرية1</span>
+                <span>#من_هنا_بدأت_فكرتنا</span>
+                <span>#منذ_1980</span>
+                <span>#Liberty_Football_Academy</span>
             </div>
-            <div class="team">
-              <div class="mini-crest mini-crest-dark">⚽</div>
-              <strong>المستقبل</strong>
+        </section>
+
+        <!-- 2. زرار عرض اللائحة الداخلية في صفحة مستقلة داخل الموقع -->
+        <div class="bylaws-banner">
+            <h2>اللائحة الداخلية لفريق الحرية 1</h2>
+            <p>الاحترام والانضباط هما أساس النجاح داخل أكاديمية الحرية 1 (تسري على اللاعبين من سن 9 إلى 17 سنة وأولياء أمورهم).</p>
+            <a href="./bylaws.html" class="btn-bylaws-page">اضغط هنا لعرض اللائحة الداخلية كاملة 📜</a>
+        </div>
+
+        <!-- 3. المراحل العمرية (سيستم موحد من 9 إلى 17 سنة) -->
+        <section id="stages">
+            <h2>المراحل العمرية والنظام التدريبي (من 9 إلى 17 سنة)</h2>
+            <p style="margin-bottom: 15px; color: #555;">سيستم تدريبي موحد يشمل التدريب الحقيقي بدون تكدس، مباريات ودية مع الأندية، وتسويق اللاعبين المميزين:</p>
+            <div class="stages-grid">
+                <div class="stage-card">
+                    <img src="./stage1.jpg" alt="مرحلة البراعم 9 إلى 11 سنة" onerror="this.src='./favicon.svg'">
+                    <div class="stage-card-body">
+                        <h3>مرحلة البراعم (9 - 11 سنة)</h3>
+                        <p>تأسيس المهارات الحركية الأساسية، التوافق العضلي العصبي، التحكم بالكرة، وغرس روح الفريق والانضباط.</p>
+                    </div>
+                </div>
+                <div class="stage-card">
+                    <img src="./stage2.jpg" alt="مرحلة الناشئين 12 إلى 14 سنة" onerror="this.src='./favicon.svg'">
+                    <div class="stage-card-body">
+                        <h3>مرحلة الناشئين (12 - 14 سنة)</h3>
+                        <p>تطوير الأداء الفني والتكتيكي، تدريبات السرعة والرشاقة، والاحتكاك القوي في المباريات الودية مع الأندية.</p>
+                    </div>
+                </div>
+                <div class="stage-card">
+                    <img src="./stage3.jpg" alt="مرحلة الشباب 15 إلى 17 سنة" onerror="this.src='./favicon.svg'">
+                    <div class="stage-card-body">
+                        <h3>مرحلة الشباب (15 - 17 سنة)</h3>
+                        <p>الإعداد البدني والخططي المتقدم، الجاهزية الكاملة للمنافسات، وتجهيز وتسويق اللاعبين المميزين للأندية.</p>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="stats" aria-label="إحصاءات الأكاديمية">
-        <div><strong>+120</strong><span>لاعبًا مسجلًا</span></div>
-        <div><strong>8</strong><span>مدربين محترفين</span></div>
-        <div><strong>6</strong><span>فئات عمرية</span></div>
-        <div><strong>5</strong><span>سنوات خبرة</span></div>
-      </section>
+        <!-- 4. مواعيد التمرين والوقت والملعب (قوالب فارغة متغيرة) -->
+        <section id="schedule">
+            <h2>مواعيد التمرين والملعب (شرق القاهرة - مصر)</h2>
+            <p style="margin-bottom: 10px; color: #666; font-size: 0.9rem;">يتم تحديث المواعيد وأماكن الملاعب بشكل دوري (ملحوظة: التجمع الرسمي قبل موعد بدء التدريب بساعة):</p>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الفئة العمرية (من 9 إلى 17 سنة)</th>
+                            <th>أيام التمرين</th>
+                            <th>الوقت</th>
+                            <th>الملعب (شرق القاهرة)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>[ مواليد / الفئة ]</td>
+                            <td>[ الأيام ]</td>
+                            <td>[ من 00:00 إلى 00:00 ]</td>
+                            <td>[ اسم ومكان الملعب ]</td>
+                        </tr>
+                        <tr>
+                            <td>[ مواليد / الفئة ]</td>
+                            <td>[ الأيام ]</td>
+                            <td>[ من 00:00 إلى 00:00 ]</td>
+                            <td>[ اسم ومكان الملعب ]</td>
+                        </tr>
+                        <tr>
+                            <td>[ مواليد / الفئة ]</td>
+                            <td>[ الأيام ]</td>
+                            <td>[ من 00:00 إلى 00:00 ]</td>
+                            <td>[ اسم ومكان الملعب ]</td>
+                        </tr>
+                        <tr>
+                            <td>[ مواليد / الفئة ]</td>
+                            <td>[ الأيام ]</td>
+                            <td>[ من 00:00 إلى 00:00 ]</td>
+                            <td>[ اسم ومكان الملعب ]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
 
-      <section class="section about" id="about">
-        <div class="section-heading">
-          <p class="eyebrow red"><span></span> من نحن</p>
-          <h2>نؤمن بأن الموهبة<br />تحتاج إلى فرصتها</h2>
-        </div>
-        <div class="about-grid">
-          <article class="about-card">
-            <span class="number">01</span>
-            <h3>تدريب احترافي</h3>
-            <p>برامج تدريبية مصممة حسب الفئة العمرية ومستوى كل لاعب.</p>
-          </article>
-          <article class="about-card">
-            <span class="number">02</span>
-            <h3>تأهيل متكامل</h3>
-            <p>نطور المهارة البدنية والفنية والذهنية تحت إشراف مدربين مؤهلين.</p>
-          </article>
-          <article class="about-card">
-            <span class="number">03</span>
-            <h3>فرص حقيقية</h3>
-            <p>نقدم المشاركة في البطولات والفعاليات واكتشاف المواهب الجديدة.</p>
-          </article>
-        </div>
-      </section>
+        <!-- 5. استمارة تسجيل اللاعبين -->
+        <section id="register">
+            <h2>استمارة تسجيل اللاعبين (أكاديمية الحرية 1)</h2>
+            <p style="margin-bottom: 15px; color: #555;">املأ الاستمارة التالية بدقة، وعند الضغط على زر الإرسال سيتم نسخ بياناتك تلقائياً وتحويلك إلى جروب الواتساب الرسمي للأكاديمية لإرسالها:</p>
+            
+            <form id="registrationForm" onsubmit="submitToWhatsAppGroup(event)">
+                <div class="form-group">
+                    <label for="playerName">1. الاسم الرباعي:</label>
+                    <input type="text" id="playerName" placeholder="اكتب اسم اللاعب رباعي" required>
+                </div>
 
-      <section class="academy-visual" aria-label="أكاديمية الحرية لكرة القدم">
-        <img src="./assets/academy-banner.jpg" alt="أكاديمية الحرية لكرة القدم - Liberty Soccer Academy" />
-      </section>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="birthDate">2. تاريخ الميلاد:</label>
+                        <input type="date" id="birthDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">السن (من 9 إلى 17 سنة):</label>
+                        <input type="number" id="age" min="9" max="17" placeholder="السن بالسنوات" required>
+                    </div>
+                </div>
 
-      <section class="section programs" id="programs">
-        <div class="section-heading">
-          <p class="eyebrow red"><span></span> برامجنا</p>
-          <h2>اختر مسارك الرياضي</h2>
-        </div>
-        <div class="program-grid">
-          <article class="program-card program-one">
-            <div class="program-overlay"></div>
-            <div class="program-info"><small>الفئة العمرية</small><h3>براعم الحرية</h3><p>7 – 10 سنوات</p></div>
-          </article>
-          <article class="program-card program-two">
-            <div class="program-overlay"></div>
-            <div class="program-info"><small>الفئة العمرية</small><h3>ناشئو الحرية</h3><p>11 – 14 سنة</p></div>
-          </article>
-          <article class="program-card program-three">
-            <div class="program-overlay"></div>
-            <div class="program-info"><small>الفئة العمرية</small><h3>شباب الحرية</h3><p>15 – 17 سنة</p></div>
-          </article>
-        </div>
-      </section>
+                <div class="form-group">
+                    <label for="address">3. العنوان (شرق القاهرة):</label>
+                    <input type="text" id="address" placeholder="الحي / المنطقة" required>
+                </div>
 
-      <section class="section gallery" id="gallery">
-        <div class="section-heading">
-          <p class="eyebrow red"><span></span> من قلب الأكاديمية</p>
-          <h2>شغفنا يبدأ من الملعب</h2>
-        </div>
-        <div class="gallery-grid">
-          <figure><img src="./assets/training-poster.jpg" alt="أجواء التدريب في أكاديمية الحرية" /><figcaption>طموح يبدأ بخطوة</figcaption></figure>
-          <figure><img src="./assets/academy-poster.jpg" alt="شعار أكاديمية الحرية على أرض الملعب" /><figcaption>هويتنا.. الحرية</figcaption></figure>
-          <figure><img src="./assets/coaches.jpg" alt="مدربو أكاديمية الحرية" /><figcaption>فريق يصنع الفرق</figcaption></figure>
-        </div>
-      </section>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="playerPhone">4. رقم هاتف اللاعب:</label>
+                        <input type="tel" id="playerPhone" placeholder="01xxxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="parentPhone">رقم هاتف ولي الأمر (واتساب):</label>
+                        <input type="tel" id="parentPhone" placeholder="01xxxxxxxxx" required>
+                    </div>
+                </div>
 
-      <section class="register" id="register">
-        <div>
-          <p class="eyebrow"><span></span> ابدأ رحلتك</p>
-          <h2>الفرصة أمامك الآن</h2>
-        </div>
-        <a class="primary-button" href="#contact">قدّم طلب الانضمام <span>←</span></a>
-      </section>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="position">5. المركز المفضل:</label>
+                        <select id="position" required>
+                            <option value="">-- اختر المركز --</option>
+                            <option value="حارس مرمى">حارس مرمى</option>
+                            <option value="مدافع">مدافع</option>
+                            <option value="خط وسط">خط وسط</option>
+                            <option value="مهاجم">مهاجم</option>
+                            <option value="لم يحدد بعد">لم يحدد بعد</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="preferredFoot">6. القدم المفضلة:</label>
+                        <select id="preferredFoot" required>
+                            <option value="">-- اختر القدم --</option>
+                            <option value="يمنى">يمنى</option>
+                            <option value="يسرى">يسرى</option>
+                            <option value="الاثنان معاً">الاثنان معاً</option>
+                        </select>
+                    </div>
+                </div>
 
-      <section class="section news" id="news">
-        <div class="section-heading">
-          <p class="eyebrow red"><span></span> أخبار الأكاديمية</p>
-          <h2>أحدث المستجدات</h2>
-        </div>
-        <div class="news-grid">
-          <article><span>الفريق الأول</span><h3>انطلاق معسكر الإعداد الجديد</h3><p>استعدوا لموسم مليء بالتحديات والإنجازات.</p></article>
-          <article><span>الناشئين</span><h3>فوز ثمين في بطولة المنطقة</h3><p>نتائج مميزة تعكس مستوى التحضير والعمل الجماعي.</p></article>
-        </div>
-      </section>
-    </main>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="playedBefore">7. هل سبق لك اللعب في نادٍ؟</label>
+                        <select id="playedBefore" required>
+                            <option value="لا">لا</option>
+                            <option value="نعم">نعم</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="clubName">اسم النادي إن وجد:</label>
+                        <input type="text" id="clubName" placeholder="اكتب اسم النادي السابق">
+                    </div>
+                </div>
 
-    <footer id="contact">
-      <div class="footer-brand">
-        <div class="brand-mark"><img src="./assets/liberty-logo-source.jpg" alt="" /></div>
-        <h2>أكاديمية الحرية</h2>
-        <p>نلعب بروح واحدة ونبني مستقبلًا واحدًا.</p>
-      </div>
-      <div class="footer-links">
-        <strong>روابط سريعة</strong>
-        <a href="#about">عن الأكاديمية</a>
-        <a href="#programs">البرامج</a>
-        <a href="#news">الأخبار</a>
-      </div>
-      <div class="footer-contact">
-        <strong>تواصل معنا</strong>
-        <a href="tel:+201000000000">0100 000 0000</a>
-        <a href="mailto:info@libertyacademy.com">info@libertyacademy.com</a>
-      </div>
-      <div class="footer-bottom">© 2026 أكاديمية الحرية لكرة القدم</div>
+                <div class="form-group">
+                    <label for="healthCondition">8. هل تعاني من أمراض مزمنة أو مشاكل بالقلب أو حساسية؟</label>
+                    <select id="healthCondition" required>
+                        <option value="لا">لا</option>
+                        <option value="نعم">نعم (يرجى التوضيح في الملاحظات)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">ملاحظات إضافية:</label>
+                    <textarea id="notes" rows="2" placeholder="أي تفاصيل صحية أو فنية تود إضافتها..."></textarea>
+                </div>
+
+                <div class="declaration-box">
+                    <label>
+                        <input type="checkbox" id="declaration" required>
+                        <span>
+                            <strong>الإقرار:</strong> أتعهد أنا ولي أمر اللاعب بصحة كافة البيانات المدونة في هذه الاستمارة وأتحمل المسؤولية الكاملة عنها، وأتعهد بالتزام اللاعب بالمواعيد والسلوك والتعليمات واللائحة الداخلية داخل وخارج الملعب، وذلك دون أدنى مسؤولية على الأكاديمية.
+                        </span>
+                    </label>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn-submit">تسجيل البيانات والانتقال لجروب الواتساب 📲</button>
+                    <div class="social-links-row">
+                        <a href="https://whatsapp.com" class="btn-whatsapp-group" target="_blank">
+                            جروب واتساب الأكاديمية 💬
+                        </a>
+                        <a href="https://facebook.com" class="btn-facebook-page" target="_blank">
+                            صفحة فيسبوك (As,LIBERTY) 🔵
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+    </div>
+
+    <!-- زر جروب الواتساب العائم -->
+    <a href="https://whatsapp.com" class="whatsapp-float" target="_blank">
+        جروب واتساب الفريق 💬
+    </a>
+
+    <footer>
+        <p><strong>أكاديمية الحرية 1 لكرة القدم - شرق القاهرة، مصر</strong></p>
+        <div class="footer-links">
+            <a href="./bylaws.html">اللائحة الداخلية</a> |
+            <a href="https://whatsapp.com" target="_blank">جروب الواتساب</a> |
+            <a href="https://facebook.com" target="_blank">صفحة الفيسبوك</a>
+        </div>
+        <p>الاحترام والالتزام هما أساس النجاح &copy; 2026 Liberty 1 Football Academy (EST. 1980)</p>
     </footer>
 
-    <script src="./script.js"></script>
-  </body>
+    <script>
+        // تشغيل وإيقاف أغنية الفريق
+        function toggleAnthem() {
+            const audio = document.getElementById("teamAnthem");
+            const btn = document.getElementById("anthemToggleBtn");
+            if (audio.paused) {
+                audio.play().then(() => {
+                    btn.textContent = "إيقاف الأغنية ⏸️";
+                }).catch(() => {
+                    alert("يرجى التأكد من رفع ملف الأغنية باسم anthem.mp3 في مستودع الموقع.");
+                });
+            } else {
+                audio.pause();
+                btn.textContent = "تشغيل أغنية الحرية 1 🎵";
+            }
+        }
+
+        // نسخ بيانات الاستمارة والانتقال لجروب الواتساب
+        function submitToWhatsAppGroup(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("playerName").value;
+            const birthDate = document.getElementById("birthDate").value;
+            const age = document.getElementById("age").value;
+            const address = document.getElementById("address").value;
+            const playerPhone = document.getElementById("playerPhone").value;
+            const parentPhone = document.getElementById("parentPhone").value;
+            const position = document.getElementById("position").value;
+            const preferredFoot = document.getElementById("preferredFoot").value;
+            const playedBefore = document.getElementById("playedBefore").value;
+            const clubName = document.getElementById("clubName").value || "لا يوجد";
+            const healthCondition = document.getElementById("healthCondition").value;
+            const notes = document.getElementById("notes").value || "لا يوجد";
+
+            const message = `استمارة تسجيل لاعب - أكاديمية الحرية 1\n` +
+                            `------------------------------------\n` +
+                            `1. الاسم الرباعي: ${name}\n` +
+                            `2. تاريخ الميلاد: ${birthDate} (السن: ${age} سنة)\n` +
+                            `3. العنوان: ${address}\n` +
+                            `4. هاتف اللاعب: ${playerPhone}\n` +
+                            `هاتف ولي الأمر: ${parentPhone}\n` +
+                            `5. المركز المفضل: ${position}\n` +
+                            `6. القدم المفضلة: ${preferredFoot}\n` +
+                            `7. سبق اللعب في نادٍ: ${playedBefore} (${clubName})\n` +
+                            `8. أمراض مزمنة/قلب/حساسية: ${healthCondition}\n` +
+                            `ملاحظات: ${notes}\n` +
+                            `------------------------------------\n` +
+                            `✅ تمت الموافقة على إقرار ولي الأمر واللائحة الداخلية`;
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(message).catch(() => {});
+            }
+
+            alert("تم نسخ بيانات الاستمارة بنجاح! سيتم فتح جروب واتساب الأكاديمية الآن، فقط قم بعمل (لصق / Paste) وإرسال الرسالة.");
+            window.open("https://whatsapp.com", "_blank");
+        }
+    </script>
+
+</body>
 </html>
