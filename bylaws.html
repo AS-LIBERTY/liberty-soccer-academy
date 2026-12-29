@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لائحة فريق الحرية 1 - LIBERTY 1</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #9e1b22;
+            --dark-red: #781217;
+            --light-red-bg: #fdf4f4;
+            --border-red: #e5b8ba;
+            --text-dark: #222222;
+            --text-muted: #555555;
+            --bg-body: #eef0f3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.7;
+            counter-reset: page-counter;
+        }
+
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--dark-red);
+            color: #fff;
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            gap: 10px;
+        }
+
+        .top-nav .brand {
+            font-weight: 800;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-links a, .print-btn {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.12);
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .nav-links a:hover, .print-btn:hover {
+            background: #fff;
+            color: var(--primary-red);
+        }
+
+        .print-btn {
+            background: #ffffff;
+            color: var(--primary-red);
+            font-weight: 800;
+        }
+
+        .document-container {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .page {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 1050px;
+            counter-increment: page-counter;
+        }
+
+        .page::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 340px;
+            height: 340px;
+            background-image: url('received_1127563340248882.jpeg');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-content {
+            padding: 40px 45px 25px;
+            position: relative;
+            z-index: 1;
+            flex-grow: 1;
+        }
+
+        .template-cover {
+            text-align: center;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(180deg, #ffffff 0%, #fdf6f6 100%);
+        }
+
+        .template-cover .cover-logo {
+            width: 210px;
+            max-width: 60%;
+            margin-bottom: 25px;
+        }
+
+        .template-cover h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+
+        .template-cover h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+        }
+
+        .template-cover .cover-badge {
+            display: inline-block;
+            background: var(--primary-red);
+            color: #fff;
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .template-chapter-title .page-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .chapter-logo-large {
+            width: 170px;
+            margin-bottom: 25px;
+        }
+
+        .bylaw-main-label {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+
+        .chapter-heading {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            border-top: 3px solid var(--primary-red);
+            border-bottom: 3px solid var(--primary-red);
+            padding: 12px 35px;
+            margin-top: 10px;
+        }
+
+        .template-intro .page-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .intro-logo {
+            width: 130px;
+            margin-bottom: 20px;
+        }
+
+        .intro-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            font-size: 1.15rem;
+            line-height: 2;
+            text-align: justify;
+            text-align-last: center;
+            max-width: 680px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        .page-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 22px;
+        }
+
+        .header-title-text {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+        }
+
+        .header-logo-small {
+            width: 55px;
+        }
+
+        .article-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            border-right: 5px solid var(--primary-red);
+            padding-right: 12px;
+            margin: 18px 0 15px;
+        }
+
+        .clause-item {
+            margin-bottom: 14px;
+            font-size: 1rem;
+            line-height: 1.75;
+        }
+
+        .clause-badge {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 2px 12px;
+            border-radius: 5px;
+            margin-left: 6px;
+        }
+
+        .penalties-box {
+            background-color: var(--light-red-bg);
+            border: 1.5px solid var(--border-red);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin: 18px 0;
+        }
+
+        .penalties-title {
+            font-weight: 800;
+            color: var(--primary-red);
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .penalties-list {
+            list-style: none;
+            padding-right: 5px;
+        }
+
+        .penalties-list li {
+            position: relative;
+            padding-right: 26px;
+            margin-bottom: 6px;
+            font-size: 0.96rem;
+            font-weight: 600;
+        }
+
+        .penalties-list li::before {
+            content: "●";
+            color: var(--primary-red);
+            position: absolute;
+            right: 4px;
+            top: 0;
+        }
+
+        .est-line {
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            padding: 8px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-footer {
+            background-color: var(--primary-red);
+            color: #ffffff;
+            padding: 10px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            direction: ltr;
+        }
+
+        .page-number-circle {
+            width: 28px;
+            height: 28px;
+            border: 1.5px solid #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .page-number-circle::after {
+            content: counter(page-counter);
+        }
+
+        .footer-contact {
+            margin: 0 auto;
+            letter-spacing: 0.5px;
+        }
+
+        table.points-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        table.points-table th, table.points-table td {
+            border: 1px solid var(--border-red);
+            padding: 10px 12px;
+            text-align: right;
+        }
+
+        table.points-table th {
+            background-color: var(--primary-red);
+            color: #fff;
+            font-weight: 800;
+        }
+
+        table.points-table tr:nth-child(even) {
+            background-color: var(--light-red-bg);
+        }
+
+        .signature-box {
+            border: 2px dashed var(--primary-red);
+            background: #fffafa;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .document-container {
+                margin: 10px auto;
+                padding: 0 8px;
+            }
+            .page {
+                min-height: auto;
+                margin-bottom: 20px;
+            }
+            .page-content {
+                padding: 25px 18px 20px;
+            }
+            .template-cover h1 {
+                font-size: 2rem;
+            }
+            .template-cover h2 {
+                font-size: 1.25rem;
+            }
+            .bylaw-main-label {
+                font-size: 1.7rem;
+            }
+            .chapter-heading {
+                font-size: 1.35rem;
+                padding: 10px 18px;
+            }
+            .intro-text {
+                font-size: 1.02rem;
+                text-align: right;
+                text-align-last: right;
+            }
+            .article-title {
+                font-size: 1.15rem;
+            }
+            .top-nav {
+                padding: 10px 12px;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+            .top-nav {
+                display: none !important;
+            }
+            .document-container {
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .page {
+                box-shadow: none;
+                border-radius: 0;
+                margin: 0;
+                min-height: 296mm;
+                page-break-after: always;
+                break-after: page;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="top-nav">
+    <div class="brand">لائحة فريق الحرية 1 - LIBERTY 1</div>
+    <div class="nav-links">
+        <a href="#intro">المقدمة</a>
+        <a href="#ch1">الباب 1</a>
+        <a href="#ch2">الباب 2</a>
+        <a href="#ch3">الباب 3</a>
+        <a href="#ch4">الباب 4</a>
+        <a href="#ch5">الباب 5</a>
+        <a href="#ch6">الباب 6</a>
+        <a href="#appendix">نقاط التميز</a>
+    </div>
+    <button class="print-btn" onclick="window.print()">طباعة / حفظ PDF</button>
+</nav>
+
+<div class="document-container">
+
+    <!-- ==================== القالب 1: الغلاف الرئيسي ==================== -->
+    <section class="page template-cover">
+        <div class="page-content" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية 1" class="cover-logo">
+            <h1>لائحة فريق الحرية 1</h1>
+            <h2>اللائحة الداخلية المنظمة لشؤون اللاعبين والأجهزة الفنية والإدارية</h2>
+            <div class="cover-badge">التربية قبل العقاب • الانضباط أساس النجاح</div>
+            <p style="color: var(--text-muted); font-weight: 700;">تأسست عام 1980 — القاهرة، جمهورية مصر العربية</p>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== المقدمة العامة للائحة ==================== -->
+    <section class="page template-intro" id="intro">
+        <div class="page-content">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية" class="intro-logo">
+            <h2 class="intro-title">المقدمة العامة للائحة</h2>
+            <div class="intro-text">
+                <p>تُعد هذه اللائحة الإطار المنظم لشؤون فريق الحرية، والمرجع الحاكم لعلاقة اللاعب بالفريق، والجهاز الفني والإداري وولي الأمر.</p>
+                <p>يقوم مبدأ الحرية على الانضباط، ويقوم منهجها بين لاعبيها على الود والتقدير، وخارجياً على احترام الآخر.</p>
+                <p>فالحرية ليست فريقاً لكرة القدم فقط، بل هي عائلة في العمل، يجمعها هدف واحد، ويحكمها الجدية والانضباط، وتربط بين أعضائها قيم الإخوة والاحترام.</p>
+                <p>نحن نجتهد ونقاتل في التدريب والمباريات رغم الظروف لتحقيق النجاح، إيماناً بأن الظروف الصعبة لا تعيق الطموح، بل تصنع الإرادة، وتُثبت صدق الانتماء.</p>
+                <p>ويتمثل حلم الحرية الدائم في الارتقاء بالمستوى الفني والأدبي والأخلاقي للاعبين، إيماناً منا بأن النجاح الحقيقي لا يتحقق إلا إذا ارتقى الإنسان علماً وخلقاً وسلوكاً.</p>
+                <p>إن الحرية لا تقدم للمجتمع لاعباً فقط، بل تقدم مشروع قائد: في الملعب، متفوق في دراسته، منضبط في سلوكه، قدوة في مجتمعه، يحمل اسم الحرية مسؤولية وشرفاً أينما ذهب.</p>
+                <p>ولتحقيق هذا الهدف، وُضعت هذه اللائحة لتكون دستوراً ملزماً للجميع، بما يحفظ هوية الفريق، ويصون حقوق أعضائه، ويضمن استمرار رسالته.</p>
+                <p>تسري أحكام هذه اللائحة على اللاعبين من سن 9 إلى 17 سنة، وكذلك أولياء أمورهم، ولا تسري على من هم دون ذلك السن.</p>
+            </div>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 2: عنوان الباب الأول ==================== -->
+    <section class="page template-chapter-title" id="ch1">
+        <div class="page-content">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية" class="chapter-logo-large">
+            <div class="bylaw-main-label">لائحة فريق الحرية</div>
+            <h2 class="chapter-heading">الباب الأول: الانضباط</h2>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 3: تمهيد الباب الأول ==================== -->
+    <section class="page template-intro">
+        <div class="page-content">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية" class="intro-logo">
+            <h2 class="intro-title">التمهيد</h2>
+            <div class="intro-text">
+                <p>المقصود بالانضباط في هذه اللائحة، هو كل ما يخص اللاعب من الحضور والغياب والتأخير، وحسن التعامل مع أفراد المنظومة من زملاء ومنافسين ومدربين وإداريين، والالتزام بتنفيذ تعليمات المدرب، والحفاظ على أدوات وأجهزة التدريب. ويهدف الانضباط إلى بناء شخصية رياضية، يتحول فيها اللاعب من العشوائية إلى الالتزام بجدول أعمال، ينعكس على تصرفاته بالمسؤولية. ويُعد باب الانضباط المعيار الذي يُقيّم به اللاعبون، ما بين ملتزم / غير ملتزم، وهو أساس تقييم اللاعب والارتقاء بمستواه.</p>
+            </div>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 4: مادة 1 ==================== -->
+    <section class="page">
+        <div class="page-content">
+            <div class="page-header-bar">
+                <span class="header-title-text">اللائحة الداخلية - الحرية 1</span>
+                <img src="received_1127563340248882.jpeg" alt="شعار" class="header-logo-small">
+            </div>
+            <h3 class="article-title">مادة 1: الحضور والغياب والتأخير</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 1 - الحضور:</span> يلتزم اللاعب بالحضور إلى مكان التدريب قبل موعد بدء التدريب بساعة، وهو موعد التجمع الرسمي، وبالزي الرياضي الكامل، ويُعد الحضور بعد موعد التجمع وقبل بدء التدريب تأخيراً عن موعد التجمع.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 2 - التأخير:</span> يُعد اللاعب متأخراً إذا حضر بعد موعد بدء التدريب، وتُحدد درجة التأخير كالآتي: (أ - 15 دقيقة / ب - 30 دقيقة / ج - نصف وقت التدريب).</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 3 - الغياب بعذر:</span> يلتزم ولي الأمر بإبلاغ الجهاز الفني بغياب اللاعب قبل موعد التدريب بيومين، وفي الحالات الاستثنائية قبل موعد التدريب بيوم على أقصى تقدير، ويُقدم العذر في الحصة التالية.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 4 - الغياب بدون عذر:</span> يُعد الغياب بدون إبلاغ مسبق أو بدون عذر مقبول، مخالفة انضباطية، وتُسجل في ملف سجل اللاعب الانضباطي.</div>
+            
+            <div class="penalties-box">
+                <div class="penalties-title">تفسيرات عقوبات مادة 1 (تُطبق بالتدرج حسب تكرار المخالفة):</div>
+                <ul class="penalties-list">
+                    <li>أولاً: لفت نظر - تنبيه اللاعب.</li>
+                    <li>ثانياً: إنذار - تسجيل المخالفة.</li>
+                    <li>ثالثاً: توبيخ - إرسال الملاحظات لولي الأمر.</li>
+                    <li>رابعاً: تدريب انضباطي إضافي (ضعيف) - مدة 30 دقيقة.</li>
+                    <li>خامساً: تدريب انضباطي إضافي (متوسط) - مدة نصف وقت التدريب.</li>
+                    <li>سادساً: تدريب انضباطي إضافي منفرد (قوي) - تدريب كامل.</li>
+                </ul>
+            </div>
+            <div class="clause-item"><span class="clause-badge">فقرة 5 - صلاحيات الإدارة في مادة 1:</span> من صلاحيات الإدارة التدخل لمضاعفة التدريب الانضباطي الإضافي في الفقرتين 2 و 4 عند تكرار المخالفة.</div>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 4: مادة 2 ==================== -->
+    <section class="page">
+        <div class="page-content">
+            <div class="page-header-bar">
+                <span class="header-title-text">اللائحة الداخلية - الحرية 1</span>
+                <img src="received_1127563340248882.jpeg" alt="شعار" class="header-logo-small">
+            </div>
+            <h3 class="article-title">مادة 2: السلوك والتعامل والالتزام بتعليمات المدرب</h3>
+            <div class="clause-item"><span cl
+                                       <!-- ==================== القالب 2: عنوان الباب الثاني ==================== -->
+    <section class="page template-chapter-title" id="ch2">
+        <div class="page-content">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية" class="chapter-logo-large">
+            <div class="bylaw-main-label">لائحة فريق الحرية</div>
+            <h2 class="chapter-heading">الباب الثاني: السلوك في المنافسات</h2>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 3: مقدمة الباب الثاني ==================== -->
+    <section class="page template-intro">
+        <div class="page-content">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية" class="intro-logo">
+            <h2 class="intro-title">مقدمة الباب الثاني</h2>
+            <div class="intro-text">
+                <p>يهدف هذا الباب إلى ترسيخ الانضباط السلوكي والفني داخل الفريق، والحفاظ على صورة الفريق أمام المنافسين والجمهور، وتحقيق التوازن بين التربية والعقاب، فاللاعب المنضبط هو أساس الفريق القوي، والعقوبة ليست انتقاماً، بل وسيلة للإصلاح والتقويم. ففي الحرية، لا يُقاس اللاعب بنتيجة المباراة وحدها، بل بصورته وهو يفوز، وبأخلاقه وهو يخسر، فالمنافسة عندنا اختبار للقيم قبل أن تكون اختباراً للمهارة.</p>
+            </div>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 4: مادة 3 ومادة 4 ==================== -->
+    <section class="page">
+        <div class="page-content">
+            <div class="page-header-bar">
+                <span class="header-title-text">اللائحة الداخلية - الحرية 1</span>
+                <img src="received_1127563340248882.jpeg" alt="شعار" class="header-logo-small">
+            </div>
+            <h3 class="article-title">مادة 3: السلوك في المنافسات</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 13 - الانضباط السلوكي داخل الملعب:</span> يلتزم اللاعب بالانضباط السلوكي الكامل داخل الملعب أثناء المباراة، ويمتنع عن أي تصرف يشتت زملاءه، أو يثير التوتر داخل الفريق، أو يعطل سير المباراة.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 14 - احترام قرارات الحكام:</span> يلتزم اللاعب باحترام قرارات الحكام، وعدم الاعتراض عليها بشكل غير لائق، وعدم التحدث معهم إلا عن طريق المدرب أو قائد الفريق.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 15 - الانضباط الفني والالتزام بالخطة:</span> يلتزم اللاعب بالانضباط الفني الكامل، بتنفيذ تعليمات المدرب والخطة المتفق عليها داخل المباراة، ويمتنع عن تغيير مركزه أو دوره أو التصرف من تلقاء نفسه دون إذن المدرب.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 16 - الحفاظ على الشكل العام للفريق:</span> يلتزم اللاعب بالحفاظ على الشكل العام للفريق قبل المباراة وأثناءها وبعد انتهائها، في الإحماء والتغيير من الملعب أو مقاعد البدلاء، ويحظر خلع فانلة الفريق أو إلقاؤها على الأرض.</div>
+            <div class="penalties-box">
+                <div class="penalties-title">عقوبات مادة 3 (بالتدرج):</div>
+                <ul class="penalties-list">
+                    <li>لفت نظر — تدريب انضباطي إضافي (متوسط) عدد 2 تدريب — إيقاف مباراتين — إيقاف 4 مباريات — منع من مشاركة البطولة في المخالفة الجسيمة بعد التحقيق.</li>
+                </ul>
+            </div>
+
+            <h3 class="article-title">مادة 4: السلوك ضد المنافسين</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 17 - احترام المنافسين:</span> يلتزم اللاعب باحترام المنافسين، ويمتنع عن أي إساءة لفظية أو سلوكية أو بدنية تجاههم، قبل المباراة وأثناءها وبعدها.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 18 - عدم تعريض المنافس للخطر:</span> يلتزم اللاعب بعدم ارتكاب أي فعل يعرض المنافس أو زميله للخطر داخل الملعب، سواء بالتدخل العنيف أو اللعب الخشن المتعمد.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 19 - ضبط النفس عند الاستفزاز والتحية بعد المباراة:</span> يلتزم اللاعب عند تعرضه للاستفزاز من المنافسين بضبط النفس، وعدم الرد بالمثل، وإبلاغ المدرب أو قائد الفريق فوراً، كما يلتزم بمصافحة المنافسين والتحلي بالروح الرياضية بعد انتهاء المباراة، وعدم السخرية منهم في حالة الفوز.</div>
+            <div class="penalties-box">
+                <div class="penalties-title">عقوبات مادة 4 (بالتدرج):</div>
+                <ul class="penalties-list">
+                    <li>تدريب انضباطي إضافي (متوسط) عدد 2 تدريب — إيقاف مباراتين — تدريب انضباطي إضافي منفرد (قوي) عدد 6 تدريبات — الطرد مع حق التظلم وفق فقرة 11 بند أ، ما لم يكن الفعل إيذاءً بدنياً أو نفسياً فيخضع لفقرة 11 بند ب.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 4: مادة 5 ومادة 6 ==================== -->
+    <section class="page">
+        <div class="page-content">
+            <div class="page-header-bar">
+                <span class="header-title-text">اللائحة الداخلية - الحرية 1</span>
+                <img src="received_1127563340248882.jpeg" alt="شعار" class="header-logo-small">
+            </div>
+            <h3 class="article-title">مادة 5: وحدة الفريق والسفريات</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 20 - الالتزام بباص الفريق:</span> يلتزم اللاعب بركوب باص الفريق في جميع السفريات والمباريات خارج الملعب، ويحظر السفر أو العودة بوسيلة أخرى أو مع ولي الأمر دون إذن كتابي مسبق بعلم وموافقة الإدارة والمدرب.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 21 - الغياب عن السفريات والمباريات:</span> يلتزم اللاعب بالحضور في جميع السفريات والمباريات المقررة، ويُعد الغياب عن السفرية أو عن المباراة أو التخلف عن ركوب الباص دون عذر مقبول، مخالفة تستوجب غرامة مالية بقيمة الكرسي المحجوز للاعب بالسيارة، وتحدد قيمتها شركة النقل بحسب مكان الفريق المنافس ومدى بعد المسافة، بالإضافة إلى العقوبة الانضباطية.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 22 - تسليم الأمانات:</span> يلتزم اللاعب بتسليم جميع أماناته الشخصية (موبايل - محفظة - مفاتيح - أي متعلقات ثمينة) للمسؤول المحدد عن الفريق قبل المباراة أو التدريب، وتخلي الإدارة والفريق مسؤوليتهما تماماً عن أي سرقة أو فقدان لأي متعلقات لم يتم تسليمها.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 23 - الحفاظ على الملابس والأدوات:</span> يلتزم اللاعب بالحفاظ على ملابسه وأدواته الشخصية وأدوات الفريق، ويمتنع عن نسيانها أو تركها في ملعب المنافس أو في الباص أو في أي مكان، ويُعد إهماله في الحفاظ عليها مخالفة إهمال تستوجب تعويض قيمة الضرر الفعلي أو الاستبدال، بحسب طبيعة ما تم إتلافه أو فقدانه.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 24 - الحفاظ على روح الفريق ووحدته:</span> يلتزم اللاعب بالحفاظ على روح الفريق ووحدته وتماسك أفراده، وأن يكون سنداً لزملائه داخل الملعب وخارجه، بالتعاون والود والتشجيع، واحتواء الخلافات بالحوار الهادئ، ونبذ أي تفرقة أو تحزب أو إساءة بين أفراد الفريق.</div>
+            <div class="penalties-box">
+                <div class="penalties-title">عقوبات مادة 5 (بالتدرج):</div>
+                <ul class="penalties-list">
+                    <li>غرامة مالية + لفت نظر — غرامة مالية مضاعفة + تدريب انضباطي إضافي (متوسط) — إيقاف مباراتين + غرامة مالية — منع من السفرية القادمة — الطرد مع حق التظلم وفق فقرة 11 بند أ.</li>
+                </ul>
+            </div>
+
+            <h3 class="article-title">مادة 6: أحكام عامة للباب الثاني</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 25 - من يطبق العقوبة:</span> يتم تطبيق العقوبات الواردة في هذا الباب بقرار من المدرب، ويتم اعتمادها من الإدارة، ولا يجوز لأي لاعب الاعتراض عليها أثناء التدريب أو المباراة.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 26 - تكرار المخالفة:</span> في حالة تكرار اللاعب لنفس المخالفة خلال 30 يوماً، يتم تطبيق العقوبة الأعلى مباشرة، وفي حالة التكرار للمرة الثالثة، يحول اللاعب إلى صلاحيات الإدارة لاتخاذ ما تراه مناسباً.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 27 - سماع أقوال اللاعب:</span> يحق للاعب أن تُسمع أقواله قبل تطبيق عقوبة كبيرة عليه، وللإدارة أن تستدعيه لذلك إذا رأت تماديه في المخالفات أو فقد المدرب القدرة على إصلاحه.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 28 - التظلم والالتماس في الطرد لتراكم العقوبات:</span> استثناءً من قاعدة تنفيذ نصف العقوبة، إذا صدر قرار الطرد لتراكم العقوبات وفقاً لأحكام فقرة 11 بند أ، يقدم ولي الأمر التظلم، أو يقدم قائد الفريق أو أحد معاونيه الالتماس، خلال 48 ساعة من إعلان القرار، وتنظر لجنة التظلمات في الطلب وتبت فيه خلال 72 ساعة من تقديمه. وخلال هذه المدة يُعد اللاعب موقوفاً عن التدريبات والمباريات لحين صدور قرار اللجنة النهائي، وبحد أقصى 5 أيام، فإذا لم يقدم تظلم ولا التماس خلال 48 ساعة أصبح الطرد نهائياً، وإذا قدم الطلب ورفضته اللجنة نُفذ الطرد من تاريخ صدور قرارها. وإذا قررت اللجنة تخفيض عقوبة الطرد إلى عقوبة أخرى، احتُسبت مدة الإيقاف السابقة من العقوبة الجديدة.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 29 - تنفيذ العقوبة:</span> يتم تنفيذ العقوبة من أول تدريب أو مباراة تالية لإعلانها، ولا تسقط العقوبة بالاعتذار الشفوي، ولكن يجوز للإدارة تخفيفها إذا أظهر اللاعب التزاماً حقيقياً بعدها.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 30 - مراعاة السن والمرحلة:</span> يتم مراعاة سن اللاعب ومرحلته العمرية عند تطبيق العقوبات الواردة في هذا الباب، بما يحقق هدف التربية قبل العقاب، دون الإخلال بهيبة الفريق وانضباطه.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 31 - سقوط المخالفة من حساب التراكم:</span> إذا التزم اللاعب التزاماً كاملاً لمدة شهر من تاريخ آخر مخالفة، سقطت مخالفاته السابقة من حساب التراكم، ولا تُحتسب بعد ذلك في الطرد لتراكم العقوبات وفقاً لفقرة 11 بند أ، ويبدأ حساب التراكم من جديد من أول مخالفة لاحقة.</div>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 2: عنوان الباب الثالث ==================== -->
+    <section class="page template-chapter-title" id="ch3">
+        <div class="page-content">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية" class="chapter-logo-large">
+            <div class="bylaw-main-label">لائحة فريق الحرية</div>
+            <h2 class="chapter-heading">الباب الثالث: القيم الرياضية</h2>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 3: مقدمة الباب الثالث ==================== -->
+    <section class="page template-intro">
+        <div class="page-content">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية" class="intro-logo">
+            <h2 class="intro-title">مقدمة الباب الثالث</h2>
+            <div class="intro-text">
+                <p>يهدف هذا الباب إلى ترسيخ القيم الرياضية داخل فريق الحرية، فالانضباط يضبط التدريب، والسلوك يضبط المباراة، أما القيم فهي التي تضبط اللاعب كإنسان، داخل الملعب وخارجه، وفي المعايشة الخارجية، وفي التسويق الرياضي، وفي التعامل مع المنافسين. إن اللاعب لدينا لا يُقيّم بمهارته وحدها، بل يُقيّم بأخلاقه، واحترامه، وطريقة تعامله مع زملائه ومنافسيه ومدربيه وجمهوره، وتهدف أحكام هذا الباب إلى تهذيب سلوكه، وتقويم أخطائه، وبناء شخصية رياضية متوازنة تجمع بين الالتزام والروح الرياضية والمسؤولية، ومن يخالف القيم، يخالف هوية الحرية نفسها.</p>
+            </div>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 4: مادة 7 ومادة 8 ==================== -->
+    <section class="page">
+        <div class="page-content">
+            <div class="page-header-bar">
+                <span class="header-title-text">اللائحة الداخلية - الحرية 1</span>
+                <img src="received_1127563340248882.jpeg" alt="شعار" class="header-logo-small">
+            </div>
+            <h3 class="article-title">مادة 7: أخلاقيات اللاعب داخل الملعب وخارجه</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 32 - أخلاقيات اللاعب داخل الملعب:</span> يلتزم اللاعب بالروح الرياضية مع الزملاء والمنافسين والحكام، ويمتنع عن التلفظ بأي ألفاظ نابية أو إشارات غير لائقة داخل الملعب، ويحترم قرارات الجهاز الفني والتحكيمي دون اعتراض غير لائق.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 33 - أخلاقيات اللاعب خارج الملعب:</span> يلتزم اللاعب بتمثيل الفريق بصورة مشرفة في المدرسة والشارع ووسائل التواصل الاجتماعي، ويمتنع عن نشر أي محتوى يسيء للفريق أو لأي عضو من أعضائه، ويحظر تصوير التدريبات أو المباريات ونشرها دون إذن الإدارة، ويلتزم بحسن المظهر والسلوك العام بما يليق باسم فريق الحرية.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 34 - حسن الخلق والتفوق الدراسي والرياضي:</span> يلتزم اللاعب في الشارع والمدرسة والتدريب بحسن الخلق وجمال المنظر، ويلتزم بالسعي للتفوق الدراسي والرياضي معاً، فالحرية تصنع لاعباً متفوقاً في الاثنين.</div>
+            <div class="penalties-box">
+                <div class="penalties-title">عقوبات مادة 7 (بالتدرج):</div>
+                <ul class="penalties-list">
+                    <li>توبيخ — تدريب انضباطي إضافي — إيقاف مباراة — إيقاف مباراتين.</li>
+                </ul>
+            </div>
+
+            <h3 class="article-title">مادة 8: المشجعون وأولياء الأمور</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 35 - التشجيع الإيجابي وعدم التدخل:</span> يلتزم ولي الأمر بالتشجيع الإيجابي فقط، ويمتنع عن توجيه أي إساءة للاعبين أو الحكام أو الجهاز الفني، ويمتنع عن التدخل في اختيارات الجهاز الفني أو تشكيل الفريق، ويتحمل مسؤولية أي مخالفة تصدر منه أو من مرافقيه المحسوبين عليه، ويوقع بالموافقة على تحمل ابنه اللاعب لتبعات أي تجاوز يصدر منهم في المدرجات.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 36 - يحظر جلوس أولياء الأمور على مقاعد البدلاء أو باص الفريق:</span> مقاعد البدلاء وباص الفريق مخصصة للاعبين والجهاز الفني فقط، ويحظر على أولياء الأمور الجلوس في هذه الأماكن أثناء المباريات أو التنقلات، ويخصص لأولياء الأمور أماكنهم المحددة من قبل الإدارة.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 37 - يحظر على ولي الأمر إعطاء تعليمات فنية للاعبين من خارج الملعب:</span> يحظر على ولي الأمر توجيه أي تعليمات فنية للاعبين من خارج الملعب أثناء التدريب أو المباراة، فالتعليمات الفنية هي اختصاص أصيل للجهاز الفني فقط، وتكرار المخالفة يُعد تدخلاً في أعمال الأجهزة الفنية.</div>
+            <div class="penalties-box">
+                <div class="penalties-title">عقوبات مادة 8 (لما كان اللاعب مسؤولاً عن مرافقيه وفق فقرة 35، تُطبق بالتدرج):</div>
+                <ul class="penalties-list">
+                    <li>1/ تحذير &nbsp; 2/ تغيير اللاعب &nbsp; 3/ منع اللاعب مباراة &nbsp; 4/ لعب المباراة بدون جماهير &nbsp; 5/ صلاحيات الإدارة: منع الجماهير من التدريبات ومضاعفة العقوبات، وفي بعض الحالات يطبق الطرد.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 4: مادة 9 ومادة 10 ومادة 11 ==================== -->
+    <section class="page">
+        <div class="page-content">
+            <div class="page-header-bar">
+                <span class="header-title-text">اللائحة الداخلية - الحرية 1</span>
+                <img src="received_1127563340248882.jpeg" alt="شعار" class="header-logo-small">
+            </div>
+            <h3 class="article-title">مادة 9: السلوك في المعايشة الخارجية والتسويق الرياضي</h3>
+            <div class="clause-item"><span class="clause-badge">مفهوم التسويق:</span> التسويق هو تقديم اللاعب للأندية وإبراز فنياته ومدى تطور مستواه على وسائل التواصل الاجتماعي ومنصات السوشيال ميديا، أو بإجراء المعايشات الخارجية بالأندية تحت إشراف الأكاديمية للحكم على مستوى اللاعب عن قرب بغرض تقديم عرض انتقال رسمي، أو بإجراء اختبارات يتنافس فيها اللاعب مع آخرين لإثبات جدارته بالانضمام للنادي. وتتولى إدارة الأكاديمية دون غيرها التنسيق وإعداد مسارات التسويق بعد إعداد اللاعب بدنياً وفنياً ونفسياً وأخلاقياً، وتحدد قيمة اللاعب بناءً على كفاءته والمستوى الفني الذي يقدمه ومستوى النادي الذي يسعى لضمه والعروض المتاحة لتسويقه.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 38 - السلوك أثناء المعايشة الخارجية:</span> يلتزم اللاعب بالالتزام الكامل بتعليمات المشرفين والجهاز الفني طوال فترة المعايشة، والحفاظ على ممتلكات مكان المعايشة، واحترام عادات وتقاليد المكان المستضيف، وعدم مغادرة مقر المعايشة دون إذن مسبق بعلم وموافقة الإدارة.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 39 - السلوك أثناء التسويق الرياضي:</span> يلتزم اللاعب بالأمانة في عرض بياناته ومستواه الفني والبدني، ويمتنع عن التفاوض أو الاتفاق مع أي جهة دون علم وموافقة الإدارة والجهاز الفني، ويمثل الفريق بأخلاق راقية في أي اختبار أو مقابلة تسويقية.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 40 - المسؤولية في المعايشة أو التدريب بغرض التسويق:</span> في المعايشات الخارجية أو التدريب بغرض التسويق، يلتزم اللاعب بالأخلاقيات الرياضية كاملة، كما لو كان داخل فريقه، ويتحلى بالمسؤولية تجاه واجباته داخل الملعب، ولا يتهاون بسبب كونه ضيفاً، وأي تقصير أو إساءة في المعايشة تنعكس على سمعة الفريق كله، ويحاسب عليها اللاعب.</div>
+            <div class="penalties-box">
+                <div class="penalties-title">عقوبات مادة 9 وصلاحيات الإدارة:</div>
+                <ul class="penalties-list">
+                    <li>العقوبات بالتدرج: توبيخ — عدد 4 تدريبات انضباطية إضافية فردية / جماعية — إلغاء المعايشة — الطرد.</li>
+                    <li>صلاحيات الإدارة: الإدارة هي المسؤولة دون غيرها عن التفاوض وتسويق اللاعبين وتحديد قيمة الانتقال، وحال التدخل في الأمور التسويقية من أي جهة، يحق مطالبة ولي الأمر أو من يقع في مسؤوليته اللاعب بحق الرعاية كتعويض عن الأضرار، حال أفسد ذلك الأمر انتقال اللاعب أو أتم انتقاله دون علم وموافقة الإدارة، وذلك وفقاً لأحكام المواد 17 و18 و19 من هذه اللائحة، ويُثبت هذا الحق بتوقيع ولي الأمر على هذه اللائحة عند القيد.</li>
+                </ul>
+            </div>
+
+            <h3 class="article-title">مادة 10: حظر التواصل مع المنافس والتدريب المزدوج والتحريض</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 41 - يحظر التحدث مع مدرب الفرق المنافسة بغرض التسويق:</span> يحظر على اللاعب التواصل أو التحدث مع أي مدرب لفريق منافس بغرض تسويق نفسه أو عرض انتقاله، وإذا تم التواصل مع اللاعب من مدرب منافس، يلتزم اللاعب بإبلاغ الجهاز الفني فوراً، وأي اتفاق يتم دون علم وموافقة الإدارة يُعد مخالفة جسيمة للقيم.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 42 - يحظر حضور اللاعب للنادي المنافس أو نزول تدريباتهم:</span> يحظر على اللاعب حضور أي نادٍ منافس بعد المباراة مباشرة بغرض التسويق، ويحظر عليه النزول لتدريبات أي فريق منافس دون إذن كتابي مسبق بعلم وموافقة الإدارة، وحضور اللاعب للمنافس بإذن رسمي يكون تحت إشراف الجهاز الفني فقط.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 43 - يحظر التدريب مع فريقين في آن واحد:</span> لا يجوز للاعب الجمع بين التدريب في فريق الحرية وأي فريق آخر في نفس الفترة، وإذا ثبت تدريب اللاعب مع فريق آخر دون علم وموافقة الإدارة، تُعد مخالفة للقيم والانضباط
+              <!-- ==================== القالب 2: عنوان الباب الرابع ==================== -->
+    <section class="page template-chapter-title" id="ch4">
+        <div class="page-content">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية" class="chapter-logo-large">
+            <div class="bylaw-main-label">لائحة فريق الحرية</div>
+            <h2 class="chapter-heading">الباب الرابع: التظلمات</h2>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 3: مقدمة الباب الرابع ==================== -->
+    <section class="page template-intro">
+        <div class="page-content">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية" class="intro-logo">
+            <h2 class="intro-title">مقدمة الباب الرابع</h2>
+            <div class="intro-text">
+                <p>يهدف هذا الباب إلى ضمان حق ولي أمر اللاعب في الاعتراض على أي عقوبة أو قرار صادر ضد اللاعب، وحق قائد الفريق ومعاونيه في الالتماس برفع العقوبة، في إطار منظم وعادل، يحفظ هيبة الفريق وانضباطه، ويحفظ في نفس الوقت حق اللاعب في أن يُسمع صوته. التظلم والالتماس ليسا وسيلة للتهرب من العقوبة، ولا يعطلان تنفيذها، بل هما حق مشروع يُقدم بالطريقة الصحيحة، وفي الوقت المحدد، ويتم البت فيه بقرار نهائي ملزم للجميع.</p>
+            </div>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 4: مواد الباب الرابع (12 - 15) ==================== -->
+    <section class="page">
+        <div class="page-content">
+            <div class="page-header-bar">
+                <span class="header-title-text">اللائحة الداخلية - الحرية 1</span>
+                <img src="received_1127563340248882.jpeg" alt="شعار" class="header-logo-small">
+            </div>
+            <h3 class="article-title">مادة 12: حق التظلم وشروطه</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 52 - من يحق له التظلم:</span> يحق لولي أمر اللاعب فقط تقديم التظلم على أي عقوبة أو قرار صادر ضد اللاعب وفقاً لأحكام هذه اللائحة، ولا يقبل أي تظلم مقدم من أي شخص آخر. أما الالتماس برفع العقوبة فيقدم من قائد الفريق أو أحد معاونيه وفقاً لفقرات 65 و66 و67، ويستثنى من ذلك عقوبات قائد الفريق ومعاونيه، فيقدم مدرب الفريق التظلم دفاعاً عن قائده ومعاونيه، وليس ولي الأمر، وفقاً لفقرة 67.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 53 - متى يُنظر التظلم ومتى لا يُنظر:</span> لا يُنظر التظلم ولا الالتماس إلا في العقوبات قوية الشدة، والطرد لتراكم العقوبات، ومنها: 1/ الإيقاف 4 مباريات فأكثر 2/ التدريب الانضباطي الإضافي قوي الشدة 6 تدريبات 3/ المنع شهراً 4/ الغرامة المالية والتعويض 5/ المنع من السفر مع الفريق 6/ الحرمان من المشاركة في الدورات أو البطولات المجمعة 7/ الإحالة لصلاحيات الإدارة. ولا يُنظر التظلم ولا الالتماس في العقوبات ضعيفة ومتوسطة الشدة، ومنها لفت النظر والتوبيخ والتحذير، والإيقاف مباراة أو مباراتين، والتدريب الانضباطي الإضافي متوسط الشدة حتى 4 تدريبات.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 54 - التظلم لا يوقف التنفيذ:</span> تقديم التظلم أو الالتماس لا يوقف تنفيذ العقوبة، ويستمر اللاعب في تنفيذها لحين صدور قرار لجنة التظلمات، إلا إذا قررت الإدارة وقف التنفيذ مؤقتاً لحين البت في التظلم.</div>
+
+            <h3 class="article-title">مادة 13: إجراءات تقديم التظلم</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 55 - طريقة تقديم التظلم:</span> يطلب ولي الأمر استمارة تظلم من الإدارة، يسجل فيها اسم اللاعب ونوع العقوبة وأسبابها وتاريخها، ويسجل دفاعه أو أسباب الاعتراض على العقوبة وما يطلبه، ويرفق به أي مستندات تثبت صحة موقفه إن وجدت.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 56 - ميعاد تقديم التظلم:</span> يُقدّم طلب التظلم أو الالتماس إجرائياً خلال 48 ساعة من إعلان العقوبة لحفظ الحق فيه، ويثبت إعلان العقوبة بثلاث وسائل مجتمعة: أولاً الإخطار شفهياً، ثانياً الإبلاغ في حساب الواتساب للاعب أو ولي أمره، ثالثاً الإخطار مكتوباً، ويبدأ حساب مدة 48 ساعة من تاريخ آخر وسيلة تم بها الإعلان. وأي تظلم يقدم بعد هذا الميعاد يرفض شكلاً دون النظر في موضوعه، ويُجمّد النظر في الطلب لحين إتمام اللاعب تنفيذ نصف العقوبة قوية الشدة، فإذا كان الإيقاف 4 مباريات نُظر بعد مباراتين، وإذا كان التدريب الانضباطي 6 تدريبات نُظر بعد 3 تدريبات، وإذا كان المنع شهراً نُظر بعد 15 يوماً، ليبدأ بعدها حساب ميعاد البت خلال 72 ساعة. ويُستثنى من شرط تنفيذ النصف العقوبات ذات الطبيعة الواحدة أو الفورية (مثل الغرامة، المنع من السفر، الحرمان من بطولة، أو الطرد لتراكم العقوبات وفقاً لفقرة 28).</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 57 - أين يقدم التظلم:</span> بعد تسجيل المسؤول تاريخ الاستلام، وإرفاق التقرير الفني للمدرب عن اللاعب، يقدم التظلم للإدارة، ولا يُعتد بأي تظلم يقدم للمدرب أو لأي عضو آخر من أعضاء الجهاز الفني، ويستثنى من ذلك تظلم مدرب الفريق دفاعاً عن قائده ومعاونيه، فيقدمه المدرب للإدارة وفقاً لفقرة 67.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 58 - التظلم مرة واحدة:</span> لا يقبل التظلم على نفس العقوبة إلا مرة واحدة فقط، ولا يجوز تقديم تظلم جديد على نفس العقوبة بعد صدور القرار فيها، بأي سبب كان.</div>
+            <div class="penalties-box">
+                <div class="penalties-title">حالات رفض التظلم في مادة 13:</div>
+                <ul class="penalties-list">
+                    <li>لا يقبل التظلم إذا تضمن الإساءة أو اتهامات باطلة، أو لم ينفذ اللاعب نصف العقوبة، ويستثنى من ذلك الطرد لتراكم العقوبات وفقاً لفقرة 28 والعقوبات الفورية. ويُعد تقرير المدرب عنصراً في تقدير اللجنة، لا سبباً وحده لرفض التظلم.</li>
+                </ul>
+            </div>
+
+            <h3 class="article-title">مادة 14: لجنة التظلمات والبت فيه</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 59 - تشكيل لجنة التظلمات:</span> تشكل لجنة التظلمات من الإدارة، ولا يجوز أن يكون المدرب الذي أصدر العقوبة عضواً في اللجنة التي تنظر التظلم عليها، وللإدارة أن تستعين بمن تراه مناسباً لسماع الأقوال.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 60 - سماع أقوال اللاعب:</span> يحق للجنة أن تستدعي اللاعب وشهود الواقعة من زملائه بالفريق أو قائد فريقه أو المدرب لسماع أقوالهم قبل البت في التظلم، ويُعد عدم حضور اللاعب دون عذر مقبول تنازلاً عن حقه في التظلم.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 61 - ميعاد البت في التظلم:</span> يتم البت في التظلم والالتماس خلال 72 ساعة من تنفيذ نصف العقوبة، ويُعلن القرار للاعب وولي أمره كتابةً، ولا يترتب على تأخر البت عن هذه المدة إلغاء العقوبة، ويستمر التنفيذ لحين صدور القرار. ويستثنى من ذلك الطرد لتراكم العقوبات والعقوبات الفورية، فيُبت فيها خلال 72 ساعة من تقديم الطلب.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 62 - قرارات اللجنة:</span> تصدر اللجنة أحد القرارات الآتية: رفض التظلم وتأييد العقوبة — تخفيف العقوبة — إلغاء العقوبة — استبدال العقوبة بعقوبة أخرى مناسبة، ويكون قرار اللجنة نهائياً وملزماً للجميع.</div>
+
+            <h3 class="article-title">مادة 15: أحكام عامة للباب الرابع</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 63 - سرية التظلمات:</span> تُعد جميع إجراءات التظلمات سرية، ولا يجوز نشرها أو تداولها بين اللاعبين أو على وسائل التواصل الاجتماعي، وأي تسريب لمضمون التظلم أو التأثير من اللاعب على زملائه لتدعيم تظلمه يُعد مخالفة للقيم تستدعي رفض التظلم وعقاب من يتعاون معه.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 64 - التظلم على قرارات الإدارة:</span> إذا كان القرار المتظلم منه صادراً من الإدارة مباشرة، يُعاد النظر فيه من قبل الإدارة مجتمعة، ويكون قرارها فيه نهائياً.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 65 - الالتماس برفع العقوبة:</span> يحق لقائد الفريق أو أحد معاونيه المتميزين أخلاقياً ومتفوقين دراسياً ورياضياً التقدم بالتماس برفع العقوبة قوية الشدة عن لاعب، أو عن الطرد لتراكم العقوبات، ولا يُنظر الالتماس في العقوبات ضعيفة ومتوسطة الشدة، ولا يُنظر إلا بعد تنفيذ نصف العقوبة، ويستثنى من ذلك الطرد لتراكم العقوبات وفقاً لفقرة 28.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 66 - أدوات استخدام الالتماس:</span> في فريق الحرية يوجد قائد للفريق وأربعة معاونين له، ويحق لكل واحد منهم التقدم بطلب التماس برفع العقوبة عن لاعب واحد فقط، مرة واحدة خلال شهرين، وبذلك يكون للقيادة خمسة التماسات كل شهرين، ويثبت ذلك في سجلات التدريب.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 67 - متى لا يقبل الالتماس:</span> لا يقبل الالتماس في الأحوال الآتية: أولاً: حال استنفذ قائد الفريق أو أحد معاونيه عدد مرات الالتماس. ثانياً: في حالة تكرار اللاعب لنفس العقوبة. ثالثاً: إذا كانت العقوبة صادرة من صلاحيات الإدارة مباشرة. رابعاً: إذا كانت العقوبة ضعيفة أو متوسطة الشدة. خامساً: إذا لم ينفذ اللاعب نصف العقوبة، ويستثنى من ذلك الطرد لتراكم العقوبات وفقاً لفقرة 28. وتصدر عقوبات قائد الفريق ومعاونيه من الإدارة مباشرة، ولا يقبل الالتماس لهم، ويقدم مدرب الفريق التظلم دفاعاً عن قائده ومعاونيه، وليس ولي الأمر.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 68 - مراعاة السن والمرحلة:</span> يتم مراعاة سن اللاعب ومرحلته العمرية عند نظر التظلم، بما يحقق هدف التربية قبل العقاب، دون الإخلال بهيبة الفريق وانضباطه.</div>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 2: عنوان الباب الخامس ==================== -->
+    <section class="page template-chapter-title" id="ch5">
+        <div class="page-content">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية" class="chapter-logo-large">
+            <div class="bylaw-main-label">لائحة فريق الحرية</div>
+            <h2 class="chapter-heading">الباب الخامس: صلاحيات الإدارة</h2>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 3: مقدمة الباب الخامس ==================== -->
+    <section class="page template-intro">
+        <div class="page-content">
+            <img src="received_1127563340248882.jpeg" alt="شعار فريق الحرية" class="intro-logo">
+            <h2 class="intro-title">مقدمة الباب الخامس</h2>
+            <div class="intro-text">
+                <p>الإدارة هي ميزان الحكم في الفريق. تكافئ المجتهد وتعاقب المخطئ، وترعى روح الفريق وتشجع على التنافس الشريف، وتحمي هوية الفريق وتحافظ عليها، وتصون حقوقه ومنها حق الرعاية. لا تتدخل الإدارة في كل صغيرة وكبيرة، بل تتدخل لتقويم المسار، وصون القيم، وضمان العدالة بين جميع اللاعبين. وكما تعاقب الإدارة المخطئ لتقويمه، فإنها تكافئ المجتهد ليكون قدوة، فالمكافأة في الحرية ليست ثمناً للأداء، بل رسالة لكل لاعب أن الالتزام والتفوق لهما مكانة وتقدير.</p>
+            </div>
+        </div>
+        <div class="est-line">EST. 1980</div>
+        <footer class="page-footer">
+            <div class="page-number-circle"></div>
+            <div class="footer-contact">01004943006 &nbsp;|&nbsp; Cairo, Egypt</div>
+        </footer>
+    </section>
+
+    <!-- ==================== القالب 4: مواد الباب الخامس (16 - 29) ==================== -->
+    <section class="page">
+        <div class="page-content">
+            <div class="page-header-bar">
+                <span class="header-title-text">اللائحة الداخلية - الحرية 1</span>
+                <img src="received_1127563340248882.jpeg" alt="شعار" class="header-logo-small">
+            </div>
+            <h3 class="article-title">مادة 16: الإدارة ميزان الحكم</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 69 - الإدارة هي الحكم:</span> الإدارة هي الجهة العليا في الفريق، وقراراتها نهائية وملزمة للجميع، وتهدف قراراتها إلى التربية قبل العقاب، والعدل قبل الشدة.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 70 - المكافأة:</span> يحق للإدارة مكافأة اللاعب المجتهد أخلاقياً ودراسياً ورياضياً، بالمكافأة المعنوية أو المادية التي تراها مناسبة، ويُعلن عن المكافأة أمام الفريق ليكون اللاعب قدوة لزملائه.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 71 - العقاب:</span> يحق للإدارة توقيع أي عقوبة من العقوبات الواردة في هذه اللائحة، أو تشديد العقوبة أو تخفيفها، إذا رأت أن مصلحة الفريق واللاعب تقتضي ذلك.</div>
+
+            <h3 class="article-title">مادة 17: حق الرعاية</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 72 - نشأة حق الرعاية:</span> ينشأ لفريق الحرية حق رعاية على اللاعب من تاريخ قيده وانضمامه للفريق، مقابل ما يقدمه الفريق من تدريب وتأهيل فني وبدني وأخلاقي وتسويق رياضي.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 73 - استمرار حق الرعاية وانتهاؤه:</span> يستمر حق الرعاية طوال فترة قيد اللاعب بالفريق، وينتهي بانقطاع اللاعب عن التدريب عاماً كاملاً، على أن تخطر الإدارة ولي أمره كتابةً (عبر تطبيق الواتساب المسجل في استمارة القيد أو بخطاب مسجل بعلم الوصول) خلال مدة الانقطاع بالاستعلام عن غيابه أو ضرورة حضوره، مع التأكيد على حفظ حقوق الفريق في عدم انتقاله خلال تلك المدة. فإذا حضر اللاعب خضع لإدارة الفريق مباشرة، ولا تُحتسب مدة انقطاعه السابقة من العام، ويبدأ حساب العام من جديد من آخر حضور له. كما ينتهي حق الرعاية قبل ذلك بموافقة كتابية من الإدارة إذا كان مستوى اللاعب متواضعاً ورأت الإدارة عدم الحاجة لاستمرار حق الرعاية عليه، أو بانتقال رسمي بموافقة الإدارة كتابياً أو بتنازل كتابي منها.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 74 - إثبات حق الرعاية:</span> يثبت حق الرعاية بملف اللاعب وسجلات التدريب والمباريات وإقرار ولي الأمر على هذه اللائحة عند القيد.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 75 - عدم التنازل عن حق الرعاية:</span> لا يجوز التنازل عن حق الرعاية أو إسقاطه إلا بقرار كتابي من الإدارة، ولا يُعتد بأي اتفاق شفوي يخالف ذلك.</div>
+
+            <h3 class="article-title">مادة 18: انتقال اللاعب ومقابل حق الرعاية</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 76 - الانتقال الرسمي:</span> لا يجوز انتقال اللاعب لأي فريق أو نادٍ آخر إلا بعلم وموافقة الإدارة كتابياً، ومن خلالها فقط.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 77 - مقابل حق الرعاية:</span> يستحق فريق الحرية مقابلاً مالياً عن حق الرعاية عند انتقال اللاعب انتقالاً رسمياً لأي جهة أخرى، تقديراً لجهد الفريق في إعداده وتطويره.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 78 - تحديد مقابل حق الرعاية:</span> يحدد مقابل حق الرعاية بقرار من الإدارة، مراعيةً مدة قيد اللاعب بالفريق، ومستواه الفني، وما أُنفق عليه من تدريب وتأهيل وتسويق، وقيمة اللاعب وقت تسويقه، ومستوى النادي الذي يسعى لضمه، والعروض المتاحة لتسويقه، ويُعلن القرار لولي الأمر.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 79 - حدود مطالبة الجهة المنتقل إليها:</span> لا ولاية لإدارة الفريق في مطالبة النادي أو الفريق المنتقل إليه اللاعب قانوناً بمقابل حق الرعاية، إلا بشكوى تسلك بها الإدارة مسلكاً آخر تراه مناسباً، ويُسأل والد اللاعب وولي أمره عن التعويض عن الأضرار الناشئة عن انتقال اللاعب دون موافقة الإدارة كتابياً.</div>
+
+            <h3 class="article-title">مادة 19: مخالفة أحكام حق الرعاية</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 80 - الانتقال دون موافقة:</span> إذا انتقل اللاعب أو تدرب أو تم تسويقه دون علم وموافقة الإدارة كتابياً، يُعد ذلك إهداراً لحق الرعاية ومخالفة جسيمة لأحكام المادتين 9 و10 من هذه اللائحة.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 81 - التعويض عن إهدار حق الرعاية:</span> يلتزم والد اللاعب وولي أمره بتعويض الفريق عن الأضرار الناشئة عن انتقال اللاعب أو تسويقه دون موافقة الإدارة كتابياً، ومنها مقابل حق الرعاية الذي أُهدر بسبب ذلك، بالإضافة إلى أي عقوبة انضباطية تقررها الإدارة.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 82 - تقدير الإدارة:</span> للإدارة تقدير مقابل حق الرعاية والتعويض عنه في حالات المخالفة، بما لا يقل عن إجمالي تكاليف التدريب والتأهيل والتسويق طوال فترة قيد اللاعب مضافاً إليها النسبة التعويضية التي تحددها الإدارة وفقاً لقيمة الانتقال أو مستوى النادي المنتقل إليه، ويكون قرارها نهائياً وملزماً، ولها المطالبة به بالطرق القانونية التي تراها مناسبة.</div>
+
+            <h3 class="article-title">مادة 20: رعاية روح الفريق والتنافس</h3>
+            <div class="clause-item"><span class="clause-badge">فقرة 83 - رعاية روح الفريق:</span> تعمل الإدارة على غرس روح الجماعة والانتماء بين اللاعبين، وتمنع أي سلوك يفرّق بينهم، أو يزرع الفتنة أو الأنانية داخل الفريق.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 84 - تشجيع التنافس الشريف:</span> تشجّع الإدارة التنافس الشريف بين اللاعبين على المراكز والبطولات والتميز، وترفض أي تنافس يقوم على الإساءة أو التقليل من شأن الزملاء أو مخالفة القيم.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 85 - حماية هوية الفريق:</span> بعد أن تبني الإدارة فرقة محترمة وترفع من مستواها الفني والبدني والأخلاقي، يكون دورها الحفاظ عليها. فتستبعد أي شخصية لا تلائم هذا النهج، ولا مكان في الفريق للاعب الذي يمارس البلطجة. أما اللاعب الذي يقل مستواه عن مستوى المجموعة ويعطّل تقدمها، فيخضع لفترة تقييم وإنذار فني مسبق قبل استبعاده.</div>
+
+            <h3 class="article-title">المواد (21 إلى 29): نظام المكافآت والأحكام الختامية</h3>
+            <div class="clause-item"><span class="clause-badge">مادة 21 - فقرة 86 (أفضل لاعب في التدريب):</span> يتم اختيار أحد التدريبات بصورة مفاجئة، ويوضع من خلاله عدة شروط يتنافس بموجبها اللاعبون، ويُكافأ اللاعب صاحب المركز الأول بوصفه أفضل لاعب في التدريب.</div>
+            <div class="clause-item"><span class="clause-badge">مادة 22 - فقرة 87 (زيادة وقت التدريب):</span> في حال جدية اللاعبين في التدريبات وانعكاس ذلك على مستواهم الفني والبدني والتكتيكي، تُزاد مدة التدريب مكافأةً لهم من 60 دقيقة إلى 120 دقيقة، على أن يتم الإعلان عنها مسبقاً للاعبين وأولياء الأمور.</div>
+            <div class="clause-item"><span class="clause-badge">مادة 23 - فقرة 88 (أفضل لاعب في المباراة):</span> يُكافأ أفضل لاعب في المباراة، ويتم اختياره وفقاً لأدائه الفني والبدني والتكتيكي، والتزامه بتعليمات الجهاز الفني.</div>
+            <div class="clause-item"><span class="clause-badge">فقرة 89 (التكريم في حفل الفريق):</span> يُكافأ اللاعب في حفل الفريق عن مجموع النقاط المكتسبة من التدريب والمباريات، وفقاً لجدول النقاط الذي تعتمده الإدارة ويُرفق ملحقاً بهذه اللائحة.</div>
+            <div class="clause-item"><span class="clause-badge">مادة 24 - فقرة 90 (مكافآت الفريق):</span> يُكافأ الفريق في الأحوال الآتية: 1/ إذا قدم أداءً نفّذ خلاله كل ما تدرب عليه، ونال إعجاب الحاضرين، مع تمكنه من الفوز بالمباراة. 2/ إذا قدم لاعبوه أداءً بطولياً أمام أحد الفرق الكبرى، وتمكن من الفوز عليه. 3/ إذا فاز لاعبوه بعدد 15 مباراة متتالية، ويُحتسب في هذا العدد مباريات الأندية فقط.</div>
+            <div class="clause-item"><span class="clause-badge">مادة 25 - فقرة 91 (تكريم المتفوقين دراسياً):</span> يُقيم الفريق حفلاً لتكريم لاعبيه المتفوقين دراسياً، تشجيعاً لهم على الجمع بين التفوق الدراسي والتفوق الرياضي.</div>
+            <div class="clause-item"><span class="clause-badge">مادة 26 - فقرة 92 (تكريم المتفوقين رياضياً):</span> يُقيم الفريق حفلاً لتكريم لاعبيه المتفوقين رياضياً، تقديراً لجهدهم والتزامهم وتطور مستواهم.</div>
+            <div class="clause-item"><span class="clause-badge">مادة 27 - فقرة 93 (صور المكافآت):</span> تكون المكافآت بإحدى الصور الآتية أو أكثر من صورة: جوائز مالية، هدايا رياضية، مكافآت عينية، وأخرى تراها الإدارة مناسبة، ويُحدد نوع المكافأة وقيمتها بقرار من الإدارة وفقاً لطبيعة الإنجاز وإمكانيات الفريق.</div>
+            <div class="clause-item"><span class="clause-badge">مادة 28 - فقرة 94 (استعادة حق المكافآت):</span> لا تنطبق المكافآت على أي لاعب معاقب، ولا يستحق أي مكافأة من مكافآت هذا الباب طوال مدة تنفيذ العقوبة. فإذا استمر اللاعب على أدائه الملتزم لمدة 30 يوماً دون أي عقوبة جديدة، استعاد حقه في المكافآت، واستحق أي مكافأة يحق
